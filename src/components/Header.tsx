@@ -19,6 +19,11 @@ export default function Header() {
             </a>
           </li>
           <li>
+            <a href="#ask" className="transition-colors hover:text-indigo-600">
+              Ask AI
+            </a>
+          </li>
+          <li>
             <a
               href="/resume.pdf"
               target="_blank"

@@ -8,10 +8,12 @@ import Skills from "@/components/Skills";
 import AskAI from "@/components/AskAI";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import SideScenery from "@/components/SideScenery";
 
 export default function Home() {
   return (
     <>
+      <SideScenery />
       <Header />
       <main className="flex-1">
         <Hero />

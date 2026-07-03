@@ -1,4 +1,17 @@
-// About component: a few paragraphs describing who you are and your background.
+// About component: paragraphs describing who you are, plus a gallery of your
+// artwork. We use next/image (the <Image> component) to show the drawings —
+// it automatically optimizes and lazy-loads them for faster page loads.
+import Image from "next/image";
+
+// Keeping the drawing list in an array lets us loop over it with .map() to
+// render each image, instead of copy-pasting the same markup four times.
+const drawings = [
+  { src: "/drawing1.jpeg", alt: "Anime drawing by Zubair Khan" },
+  { src: "/drawing2.jpeg", alt: "Anime drawing by Zubair Khan" },
+  { src: "/drawing3.png", alt: "Anime drawing by Zubair Khan" },
+  { src: "/drawing4.jpeg", alt: "Anime drawing by Zubair Khan" },
+];
+
 export default function About() {
   return (
     <section id="about" className="scroll-mt-20 border-t border-slate-100 bg-white">
@@ -30,6 +43,39 @@ export default function About() {
             Management Console, and I continue to deepen my knowledge of cloud computing
             through independent learning.
           </p>
+          <p>
+            Outside of the classroom, I&apos;m a passionate artist who loves drawing anime.
+            I create most of my work digitally, using drawing software and tablets, which
+            has given me a hands-on appreciation for the creative technology and tools
+            that power modern digital art &mdash; another way my curiosity for tech shows
+            up in everyday life. I also make fitness a daily priority: I work out every
+            single day, and the discipline, consistency, and goal-setting it takes carry
+            straight over into how I approach my studies and my career.
+          </p>
+        </div>
+
+        {/* Artwork gallery */}
+        <div className="mt-12">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+            My Artwork
+          </h3>
+          <p className="mt-2 text-slate-600">A few of my favorite anime drawings.</p>
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {drawings.map((drawing) => (
+              <div
+                key={drawing.src}
+                className="relative aspect-square overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-sm transition-transform hover:scale-[1.03]"
+              >
+                <Image
+                  src={drawing.src}
+                  alt={drawing.alt}
+                  fill
+                  sizes="(max-width: 640px) 50vw, 25vw"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
